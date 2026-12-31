@@ -19,10 +19,10 @@ QSplit <- function(dt, col, folder = "QSplit_output", formats = "qs2") {
   formats <- intersect(formats, c("qs2", "parquet", "csv", "xlsx"))
   if (!length(formats))
     stop("No valid format. Use qs2, parquet, csv, xlsx, or a for all.")
+  main <- all.vars(substitute(dt))[1]
   dt <- data.table::as.data.table(dt)
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   parts <- split(dt, dt[, ..col], drop = TRUE)
-  main <- all.vars(substitute(dt))[1]
   names(parts) <- paste0(main, "_", gsub("[^A-Za-z0-9]+", "_", names(parts)))
   for (nm in names(parts)) {
     if ("qs2" %in% formats)
