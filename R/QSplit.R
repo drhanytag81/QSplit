@@ -9,6 +9,7 @@
 #' @return Invisibly, the names of the written parts.
 #' @export
 QSplit <- function(dt, col, folder = "QSplit_output", formats = "qs2") {
+  .start <- proc.time()
   formats <- tolower(formats)
   if (any(formats %in% c("a", "all", "b")))
     formats <- c("qs2", "parquet", "csv", "xlsx")
@@ -33,5 +34,8 @@ QSplit <- function(dt, col, folder = "QSplit_output", formats = "qs2") {
     if ("xlsx" %in% formats)
       openxlsx::write.xlsx(parts[[nm]], file.path(folder, paste0(nm, ".xlsx")))
   }
+  cat(length(parts), "parts x", length(formats), "formats =",
+      length(parts) * length(formats), "files in",
+      round((proc.time() - .start)[["elapsed"]], 2), "seconds\n")
   invisible(names(parts))
 }
