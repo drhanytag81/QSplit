@@ -1,0 +1,2 @@
+export(QSplit)
+import(data.table)

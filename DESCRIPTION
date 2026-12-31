@@ -1,0 +1,14 @@
+Package: QSplit
+Title: Split a Data Frame by Columns and Save Each Part in Multiple Formats
+Version: 0.1.0
+Authors@R: person("Hany", "Tageldeen", email = "drhanytag81@users.noreply.github.com", role = c("aut", "cre"))
+Description: Splits a data frame or data.table into parts by one or more
+    columns and saves each part in one or more formats (qs2, parquet, csv,
+    xlsx) with consistent, readable file names. One command replaces hours
+    of manual filter and Save-As cycles.
+License: MIT
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: data.table
+Suggests: qs2, arrow, openxlsx, readxl, zip
+RoxygenNote: 7.3.1
